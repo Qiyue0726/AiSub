@@ -9,7 +9,6 @@
 - **auto** - 自动检测最佳设备（优先级：CUDA > CPU）
 - **cuda** - 强制使用NVIDIA CUDA GPU
 - **cpu** - 强制使用CPU
-- **dml** - 尝试使用DirectML（实验性，可能回退到CPU）
 
 ### 2. 详细配置选项
 
@@ -23,10 +22,6 @@
 - CPU线程数设置
 - CPU优化选项
 
-#### DirectML配置
-- 启用/禁用DirectML
-- 自动回退机制
-
 ## 🔧 配置文件格式
 
 ### 新格式（推荐）
@@ -38,7 +33,7 @@ whisper:
   # 详细设备配置
   device_config:
     # 首选设备类型
-    preferred_device: "auto"  # auto/cuda/cpu/dml
+    preferred_device: "auto"  # auto/cuda/cpu
     
     # CUDA配置
     cuda:
@@ -51,12 +46,6 @@ whisper:
     cpu:
       num_threads: 0          # 0为自动检测
       optimize: true          # 启用CPU优化
-    
-    # DirectML配置（实验性）
-    directml:
-      enabled: false
-      device_id: -1
-      enable_fallback: true   # 启用自动回退
 ```
 
 ### 兼容旧格式
@@ -79,9 +68,6 @@ python main.py transcribe video.mp4 --device cuda
 
 # 强制使用CPU
 python main.py transcribe video.mp4 --device cpu
-
-# 尝试DirectML
-python main.py transcribe video.mp4 --device dml
 
 # 查看设备信息
 python main.py info
@@ -134,10 +120,6 @@ transcriber = WhisperTranscriber(
 3. **cpu模式**：
    - 直接使用CPU
    - 应用CPU优化配置
-
-4. **dml模式**：
-   - 尝试DirectML
-   - 失败时自动回退到CPU
 
 ### 设备信息显示
 
@@ -225,19 +207,12 @@ whisper:
    - 启用 `optimize: true`
    - 考虑使用更小的模型
 
-### DirectML限制
-
-- **兼容性问题**：Whisper对DirectML支持有限
-- **建议策略**：优先使用CUDA或CPU
-- **自动回退**：DirectML失败时会自动使用CPU
-
 ## 📊 性能对比
 
 | 设备类型 | 处理速度 | 内存使用 | 兼容性 | 推荐场景 |
 |---------|----------|----------|--------|----------|
 | **CUDA** | ⭐⭐⭐⭐⭐ | 高 | ⭐⭐⭐⭐ | **有N卡时首选** |
 | **CPU** | ⭐⭐⭐ | 低 | ⭐⭐⭐⭐⭐ | **稳定可靠** |
-| **DirectML** | ⭐⭐ | 中 | ⭐⭐ | 实验性 |
 
 ## 🎯 最佳实践
 
@@ -286,4 +261,4 @@ python test_device_config.py
 
 ---
 
-通过这些设备配置选项，AiSub现在可以灵活适应不同的硬件环境，为用户提供最佳的性能和兼容性。无论是使用高性能的NVIDIA GPU还是依赖CPU处理，都能获得良好的使用体验。
+通过这些设备配置选项，AiSub现在可以灵活适应不同的硬件环境，为用户提供最佳的性能和兼容性。无论是使用高性能的NVIDIA GPU还是依赖CPU处理，都能获得良好的使用体验.

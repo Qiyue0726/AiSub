@@ -154,11 +154,6 @@ class ConfigLoader:
             'cpu': {
                 'num_threads': 0,
                 'optimize': True
-            },
-            'directml': {
-                'enabled': False,
-                'device_id': -1,
-                'enable_fallback': True
             }
         }
     

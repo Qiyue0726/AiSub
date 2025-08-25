@@ -52,9 +52,9 @@ def cli():
 )
 @click.option(
     '--device',
-    type=click.Choice(['auto', 'cuda', 'cpu', 'dml']),
+    type=click.Choice(['auto', 'cuda', 'cpu']),
     default='auto',
-    help='计算设备 (auto=自动检测, cuda=NVIDIA GPU, cpu=CPU, dml=DirectML)'
+    help='计算设备 (auto=自动检测, cuda=NVIDIA GPU, cpu=CPU)'
 )
 @click.option(
     '--engine', '-e',

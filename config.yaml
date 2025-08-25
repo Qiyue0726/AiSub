@@ -114,11 +114,10 @@ whisper:
   
   # 设备配置
   device_config:
-    # 首选设备类型 (auto, cuda, cpu, dml)
+    # 首选设备类型 (auto, cuda, cpu)
     # auto: 自动检测最佳设备 (优先级: CUDA > CPU)
     # cuda: 强制使用NVIDIA CUDA GPU
     # cpu: 强制使用CPU
-    # dml: 尝试使用DirectML (实验性，可能回退到CPU)
     preferred_device: "auto"
     
     # CUDA配置
@@ -139,16 +138,7 @@ whisper:
       # 是否启用CPU优化
       optimize: true
     
-    # DirectML配置（实验性）
-    directml:
-      # 是否启用DirectML
-      enabled: false
-      # 设备ID (-1为自动选择)
-      device_id: -1
-      # 是否启用自动回退到CPU
-      enable_fallback: true
-  
-  # 兼容性设置（保持向后兼容）
+
   device: "auto"
   
   # 模型下载目录，留空使用默认位置

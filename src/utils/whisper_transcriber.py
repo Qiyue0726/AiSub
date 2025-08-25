@@ -43,7 +43,7 @@ class WhisperTranscriber:
         
         Args:
             model_size: 模型大小 (tiny, base, small, medium, large, large-v2, large-v3)
-            device: 设备类型 (cuda, cpu, auto, dml) - 兼容旧格式
+            device: 设备类型 (cuda, cpu, auto)
             download_root: 模型下载目录
             device_config: 详细设备配置字典
         """
@@ -86,8 +86,6 @@ class WhisperTranscriber:
             return self._setup_cuda_device()
         elif preferred_device == "cpu":
             return self._setup_cpu_device()
-        elif preferred_device == "dml":
-            return self._setup_directml_device()
         else:
             self.logger.warning(f"未知设备类型: {preferred_device}，使用自动检测")
             return self._auto_detect_device()
@@ -140,26 +138,6 @@ class WhisperTranscriber:
             self.logger.info(f"设置 CPU 线程数: {num_threads}")
         
         return "cpu"
-    
-    def _setup_directml_device(self) -> str:
-        """设置DirectML设备（实验性）"""
-        directml_config = self.device_config.get('directml', {})
-        
-        if not directml_config.get('enabled', False):
-            self.logger.info("DirectML 未启用，使用 CPU")
-            return "cpu"
-        
-        try:
-            # 尝试使用DirectML
-            self.logger.info("尝试使用 DirectML 设备...")
-            # 注意：Whisper对DirectML支持有限，可能会回退到CPU
-            return "cpu"  # 暂时直接返回CPU，避免兼容性问题
-        except Exception as e:
-            if directml_config.get('enable_fallback', True):
-                self.logger.warning(f"DirectML 初始化失败: {str(e)}，回退到 CPU")
-                return "cpu"
-            else:
-                raise
     
     def _setup_cuda_config(self) -> None:
         """设置CUDA相关配置"""

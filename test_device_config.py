@@ -51,12 +51,6 @@ def test_device_config():
     print(f"    线程数: {cpu_config.get('num_threads', 0)}")
     print(f"    优化: {cpu_config.get('optimize', True)}")
     
-    # DirectML配置
-    directml_config = device_config.get('directml', {})
-    print(f"  DirectML配置:")
-    print(f"    启用: {directml_config.get('enabled', False)}")
-    print(f"    回退: {directml_config.get('enable_fallback', True)}")
-    
     return True
 
 def test_device_detection():
@@ -192,7 +186,6 @@ def show_usage_examples():
 python main.py transcribe video.mp4 --device cuda    # 强制使用CUDA
 python main.py transcribe video.mp4 --device cpu     # 强制使用CPU
 python main.py transcribe video.mp4 --device auto    # 自动检测
-python main.py transcribe video.mp4 --device dml     # 尝试DirectML
 
 # 代码使用:
 from src.utils.whisper_transcriber import WhisperTranscriber
@@ -232,7 +225,7 @@ if __name__ == "__main__":
             print("\n🎉 设备配置测试完成！")
             print("\n📝 配置文件说明:")
             print("  在 config.yaml 中可以配置:")
-            print("  - whisper.device_config.preferred_device: auto/cuda/cpu/dml")
+            print("  - whisper.device_config.preferred_device: auto/cuda/cpu")
             print("  - whisper.device_config.cuda.enabled: true/false") 
             print("  - whisper.device_config.cuda.device_id: GPU设备ID")
             print("  - whisper.device_config.cpu.num_threads: CPU线程数")
